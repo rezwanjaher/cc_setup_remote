@@ -1,15 +1,39 @@
-function [x, iter, flag] = jacobi_solve(A, b, x0, tol, maxit)
-% JACOBI_SOLVE  Jacobi iteration x_{k+1} = x_k + D^{-1}(b - A x_k).
-% Stops when ||b - A x||/||b|| < tol.
-% flag: 0 converged, 1 max iterations, 2 diverged, 3 zero on diagonal.
-d = full(diag(A)); x = x0; nb = norm(b); iter = 0;
-if any(d == 0), flag = 3; return; end
-for iter = 1:maxit
-    r = b - A*x;
-    x = x + r ./ d;
-    res = norm(b - A*x) / nb;
-    if res < tol, flag = 0; return; end
-    if ~isfinite(res) || res > 1e10, flag = 2; return; end
+function [x, iter, status] = jacobi_solve(A, b, x0, tol, maxit)
+% JACOBI_SOLVE  Solve Ax = b with the Jacobi iteration.
+%
+%   x_i(new) = ( b_i - sum_{j ~= i} a_ij * x_j(old) ) / a_ii
+%
+% Every component uses only the OLD values.
+% Stop when the relative residual ||b - Ax|| / ||b|| < tol.
+% status: 'converged', 'max iterations reached', 'diverged'
+%         or 'zero on diagonal: not applicable'.
+
+A = full(A);
+n = length(b);
+x = x0;
+iter = 0;
+
+if any(diag(A) == 0)
+    status = 'zero on diagonal: not applicable';
+    return;
 end
-flag = 1;
+
+for iter = 1:maxit
+    x_old = x;
+    for i = 1:n
+        s = A(i, :) * x_old - A(i, i) * x_old(i);   % sum over j ~= i
+        x(i) = (b(i) - s) / A(i, i);
+    end
+
+    res = norm(b - A * x) / norm(b);              % relative residual
+    if res < tol
+        status = 'converged';
+        return;
+    end
+    if ~isfinite(res) || res > 1e10
+        status = 'diverged';
+        return;
+    end
+end
+status = 'max iterations reached';
 end

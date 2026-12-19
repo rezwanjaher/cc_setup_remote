@@ -6,7 +6,7 @@ H~ = the (k+1) x k Hessenberg matrix, so A*V_k = V_{k+1}*H~ holds at every step.
 Breakdown test: h_{k+1,k} < 1e-08 * ||A||_1
 Residuals are relative: divided by ||A||_2 = 5.020e+02
 Method                    time (s)     k  break  ||AVk-VkHk||  ||AVk-V H~||   ||Vk'Vk-I||
-Householder                 0.0109   100      0     8.476e-16             -     4.072e-15
+Householder                 0.0113   100      0     8.476e-16             -     4.072e-15
                          H upper Hessenberg: max|H(i,j)|, i > j+1 = 0.0e+00
-Arnoldi                     0.0939   100      1     1.088e-16     1.088e-16     1.642e-15
+Arnoldi                     0.0999   100      1     1.088e-16     1.088e-16     1.642e-15
 Lanczos                  A is not symmetric: Lanczos does not apply.

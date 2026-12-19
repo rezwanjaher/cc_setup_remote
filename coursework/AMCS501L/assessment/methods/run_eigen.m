@@ -1,10 +1,14 @@
 function run_eigen(A, label, lam_exact)
-% RUN_EIGEN  Problem 3 driver. Eigenvalues and eigenvectors of A by the QR
-% algorithm (without and with shift), power iteration, inverse iteration,
-% Arnoldi and Lanczos. Prints runtime, iterations and eigenvalue accuracy.
-A = full(A); n = size(A,1);
+% RUN_EIGEN  Problem 3: eigenvalues and eigenvectors of A.
+%
+% Methods: QR without and with shift, power iteration, inverse iteration,
+% Arnoldi and Lanczos. Errors are measured against the exact eigenvalues.
+
+A = full(A);
+n = size(A, 1);
 lam_exact = sort(lam_exact(:));
-x0 = randn(n,1);
+x0 = randn(n, 1);                    % starting vector
+
 fprintf('\n==============================================================\n');
 fprintf('%s   (n = %d)\n', label, n);
 fprintf('Exact eigenvalues: min = %.10f, max = %.10f\n', lam_exact(1), lam_exact(end));
@@ -12,43 +16,46 @@ fprintf('eig. error = max |computed - exact| over the eigenvalues each method re
 fprintf('vec. resid = max ||A v - lambda v|| over the returned eigenpairs\n');
 fprintf('%-24s %9s %7s %8s %12s %12s  %s\n', 'Method', 'time (s)', 'iters', '# eigs', 'eig. error', 'vec. resid', 'status');
 
-t = tic; [lam, V, it, ok] = qr_unshifted(A, 1e-12, 20000); tm = toc(t);
-all_eigs('QR, no shift', tm, it, lam, V, ok);
-t = tic; [lam, V, it, ok] = qr_shifted(A, 1e-14, 10000); tm = toc(t);
-all_eigs('QR, Wilkinson shift', tm, it, lam, V, ok);
+% ----- QR algorithm without shift
+tic; [lam, V, it, ok] = qr_unshifted(A, 1e-12, 20000); t = toc;
+print_eig_row('QR, no shift', t, it, n, eig_error(lam, lam_exact), eigvec_residual(A, lam, V), ok);
 
-t = tic; [lam, v, it, ok] = power_iteration(A, x0, 1e-10, 200000); tm = toc(t);
-one_eig('Power iteration', tm, it, lam, v, ok, lam_exact(end));          % largest
-sigma = min(diag(A) - (sum(abs(A),2) - abs(diag(A))));                    % Gershgorin lower bound
-t = tic; [lam, v, it, ok] = inverse_iteration(A, sigma, x0, 1e-10, 200000); tm = toc(t);
-one_eig(sprintf('Inverse it. (s=%.3g)', sigma), tm, it, lam, v, ok, lam_exact(1));  % smallest
+% ----- QR algorithm with Wilkinson shift
+tic; [lam, V, it, ok] = qr_shifted(A, 1e-14, 10000); t = toc;
+print_eig_row('QR, Wilkinson shift', t, it, n, eig_error(lam, lam_exact), eigvec_residual(A, lam, V), ok);
 
-t = tic; [V, H, k] = arnoldi_iter(A, x0, n, 1e-8);
-[Y, D] = eig(H(1:k,1:k)); tm = toc(t);
-all_eigs('Arnoldi', tm, k, diag(D), V(:,1:k)*Y, true);
-t = tic; [V, T, k] = lanczos_iter(A, x0, n, 1e-8, false);
-[Y, D] = eig(T(1:k,1:k)); tm = toc(t);
-all_eigs('Lanczos', tm, k, diag(D), V(:,1:k)*Y, true);
-t = tic; [V, T, k] = lanczos_iter(A, x0, n, 1e-8, true);
-[Y, D] = eig(T(1:k,1:k)); tm = toc(t);
-all_eigs('Lanczos (full reorth.)', tm, k, diag(D), V(:,1:k)*Y, true);
+% ----- power iteration: largest eigenvalue
+tic; [lam, v, it, ok] = power_iteration(A, x0, 1e-10, 200000); t = toc;
+print_eig_row('Power iteration', t, it, 1, abs(lam - lam_exact(end)), eigvec_residual(A, lam, v), ok);
 
-    function all_eigs(name, tm, it, lam, V, ok)
-        [lam, p] = sort(real(lam)); V = V(:,p);
-        if numel(lam) == n
-            err = max(abs(lam - lam_exact));
-        else                                          % fewer Ritz values (breakdown)
-            err = max(arrayfun(@(l) min(abs(l - lam_exact)), lam));
-        end
-        res = max(sqrt(sum((A*V - V*diag(lam)).^2, 1)) ./ sqrt(sum(V.^2, 1)));
-        pr(name, tm, it, numel(lam), err, res, ok);
-    end
-    function one_eig(name, tm, it, lam, v, ok, target)
-        pr(name, tm, it, 1, abs(lam - target), norm(A*v - lam*v)/norm(v), ok);
-    end
-end
+% ----- inverse iteration: smallest eigenvalue
+% shift = Gershgorin lower bound = min_i ( a_ii - sum_{j ~= i} |a_ij| )
+sigma = min(diag(A) - (sum(abs(A), 2) - abs(diag(A))));
+tic; [lam, v, it, ok] = inverse_iteration(A, sigma, x0, 1e-10, 200000); t = toc;
+name = sprintf('Inverse it. (s=%.3g)', sigma);
+print_eig_row(name, t, it, 1, abs(lam - lam_exact(1)), eigvec_residual(A, lam, v), ok);
 
-function pr(name, tm, it, ne, err, res, ok)
-if ok, st = 'converged'; else, st = 'max iterations reached'; end
-fprintf('%-24s %9.4f %7d %8d %12.3e %12.3e  %s\n', name, tm, it, ne, err, res, st);
+% ----- Arnoldi: eigenvalues of H_k (Ritz values), vectors V_k*y (Ritz vectors)
+tic;
+[V, H, k] = arnoldi_iter(A, x0, n, 1e-8);
+[Y, D] = eig(H(1:k, 1:k));
+t = toc;
+lam = diag(D);
+print_eig_row('Arnoldi', t, k, k, eig_error(lam, lam_exact), eigvec_residual(A, lam, V(:, 1:k) * Y), true);
+
+% ----- Lanczos without reorthogonalization
+tic;
+[V, T, k] = lanczos_iter(A, x0, n, 1e-8, false);
+[Y, D] = eig(T(1:k, 1:k));
+t = toc;
+lam = diag(D);
+print_eig_row('Lanczos', t, k, k, eig_error(lam, lam_exact), eigvec_residual(A, lam, V(:, 1:k) * Y), true);
+
+% ----- Lanczos with full reorthogonalization
+tic;
+[V, T, k] = lanczos_iter(A, x0, n, 1e-8, true);
+[Y, D] = eig(T(1:k, 1:k));
+t = toc;
+lam = diag(D);
+print_eig_row('Lanczos (full reorth.)', t, k, k, eig_error(lam, lam_exact), eigvec_residual(A, lam, V(:, 1:k) * Y), true);
 end

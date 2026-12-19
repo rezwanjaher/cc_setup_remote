@@ -5,10 +5,10 @@ Exact eigenvalues: min = 0.0037933425, max = 3.9962066575
 eig. error = max |computed - exact| over the eigenvalues each method returns
 vec. resid = max ||A v - lambda v|| over the returned eigenpairs
 Method                    time (s)   iters   # eigs   eig. error   vec. resid  status
-QR, no shift                2.1219    7372       50    1.017e-13    1.726e-11  converged
-QR, Wilkinson shift         0.0181     105       50    2.665e-15    5.471e-15  converged
-Power iteration             0.0701    5437        1    1.776e-15    3.992e-10  converged
+QR, no shift                2.2043    7372       50    1.017e-13    1.726e-11  converged
+QR, Wilkinson shift         0.0180     105       50    2.665e-15    5.471e-15  converged
+Power iteration             0.0710    5437        1    1.776e-15    3.992e-10  converged
 Inverse it. (s=0)           0.0012      19        1    4.944e-17    1.116e-13  converged
-Arnoldi                     0.0241      50       50    7.994e-15    1.387e-14  converged
-Lanczos                     0.0026      50       50    1.776e-15    6.684e-13  converged
-Lanczos (full reorth.)      0.0022      50       50    2.220e-15    3.585e-15  converged
+Arnoldi                     0.0263      50       50    7.994e-15    1.387e-14  converged
+Lanczos                     0.0032      50       50    1.776e-15    6.684e-13  converged
+Lanczos (full reorth.)      0.0025      50       50    2.220e-15    3.585e-15  converged

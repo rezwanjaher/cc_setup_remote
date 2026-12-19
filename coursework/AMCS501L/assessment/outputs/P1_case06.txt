@@ -6,8 +6,8 @@ cond_2(A) = 3.8578e+01,  cond_inf(A'A) = 3.4300e+03
 
 x_exact = floor(3*rand(n,1))
 Method           time (s)   iters   rel. error   rel. resid  status
-CG on A'A          0.0007      30    3.133e-06    1.781e-07  converged
+CG on A'A          0.0012      30    3.133e-06    1.781e-07  converged
 
 x_exact = ones(n,1)
 Method           time (s)   iters   rel. error   rel. resid  status
-CG on A'A          0.0004      26    1.870e-06    8.406e-08  converged
+CG on A'A          0.0008      26    1.870e-06    8.406e-08  converged

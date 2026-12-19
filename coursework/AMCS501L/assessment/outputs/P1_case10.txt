@@ -5,24 +5,24 @@ cond_inf(A) = 1.2222e+00
 
 x_exact = floor(3*rand(n,1))
 Method           time (s)   iters   rel. error   rel. resid  status
-Gauss elim         1.3472       -    2.237e-18    4.748e-18  direct
-LU                 0.2000       -    2.237e-18    4.748e-18  direct
-QR                 0.8251       -    1.187e-16    1.012e-16  direct
-SVD                6.4666       -    6.093e-15    6.402e-15  direct
-Cholesky           0.1197       -    1.786e-16    1.519e-16  direct
-Jacobi             0.0104       8    8.268e-09    8.018e-09  converged
-Gauss-Seidel       0.0276       7    1.019e-09    9.952e-10  converged
-GMRES              0.0109       7    7.745e-10    8.156e-10  converged
-CG on A'A          0.0067       9    9.449e-10    9.864e-10  converged
+Gauss elim         9.3182       -    2.237e-18    4.748e-18  direct
+LU                 0.2080       -    2.237e-18    4.748e-18  direct
+QR                 0.8910       -    1.187e-16    1.012e-16  direct
+SVD                6.7175       -    6.093e-15    6.402e-15  direct
+Cholesky           0.1248       -    1.786e-16    1.519e-16  direct
+Jacobi             0.1096       8    8.268e-09    8.018e-09  converged
+Gauss-Seidel       0.1339       7    1.019e-09    9.952e-10  converged
+GMRES              0.0104       7    7.745e-10    8.156e-10  converged
+CG on A'A          0.0073       9    9.449e-10    9.864e-10  converged
 
 x_exact = ones(n,1)
 Method           time (s)   iters   rel. error   rel. resid  status
-Gauss elim         1.3748       -    0.000e+00    0.000e+00  direct
-LU                 0.2030       -    0.000e+00    0.000e+00  direct
-QR                 0.8376       -    2.220e-17    1.974e-17  direct
-SVD                6.4191       -    4.775e-15    5.113e-15  direct
-Cholesky           0.1178       -    2.216e-16    1.970e-16  direct
-Jacobi             0.0099       8    9.973e-09    9.972e-09  converged
-Gauss-Seidel       0.0275       7    1.115e-09    1.115e-09  converged
-GMRES              0.0073       6    7.863e-10    8.627e-10  converged
-CG on A'A          0.0054       7    5.203e-09    5.694e-09  converged
+Gauss elim         9.6542       -    0.000e+00    0.000e+00  direct
+LU                 0.2129       -    0.000e+00    0.000e+00  direct
+QR                 0.8496       -    2.220e-17    1.974e-17  direct
+SVD                6.6172       -    4.775e-15    5.113e-15  direct
+Cholesky           0.1215       -    2.216e-16    1.970e-16  direct
+Jacobi             0.1187       8    9.973e-09    9.972e-09  converged
+Gauss-Seidel       0.1359       7    1.115e-09    1.115e-09  converged
+GMRES              0.0087       6    7.863e-10    8.627e-10  converged
+CG on A'A          0.0058       7    5.203e-09    5.694e-09  converged

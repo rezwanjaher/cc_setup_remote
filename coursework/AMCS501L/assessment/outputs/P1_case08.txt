@@ -5,24 +5,24 @@ cond_inf(A) = 1.0452e+14
 
 x_exact = floor(3*rand(n,1))
 Method           time (s)   iters   rel. error   rel. resid  status
-Gauss elim         0.0025       -    8.456e-07    5.593e-17  direct
+Gauss elim         0.0174       -    2.233e-07    2.559e-16  direct
 LU                 0.0003       -    9.788e-07    1.162e-16  direct
 QR                 0.0001       -    9.788e-07    1.162e-16  direct
-SVD                0.0006       -    1.154e-05    2.767e-15  direct
+SVD                0.0007       -    1.154e-05    2.767e-15  direct
 Cholesky                -       -            -            -  A is not SPD: not applicable
-Jacobi             0.0003       8    1.101e+11    1.786e+10  diverged
-Gauss-Seidel       0.0005       8    1.101e+11    1.786e+10  diverged
-GMRES              0.0300      48    3.909e+01    1.893e-10  converged
-CG on A'A          0.0016     108    8.638e-02    4.153e-06  converged
+Jacobi             0.0045       8    1.101e+11    1.786e+10  diverged
+Gauss-Seidel       0.0072       8    1.101e+11    1.786e+10  diverged
+GMRES              0.0318      48    3.909e+01    1.893e-10  converged
+CG on A'A          0.0021     108    8.638e-02    4.153e-06  converged
 
 x_exact = ones(n,1)
 Method           time (s)   iters   rel. error   rel. resid  status
-Gauss elim         0.0022       -    2.323e-05    6.395e-17  direct
-LU                 0.0001       -    2.206e-05    8.437e-17  direct
-QR                 0.0000       -    2.206e-05    8.437e-17  direct
+Gauss elim         0.0171       -    2.339e-05    1.829e-16  direct
+LU                 0.0002       -    2.206e-05    8.437e-17  direct
+QR                 0.0001       -    2.206e-05    8.437e-17  direct
 SVD                0.0006       -    3.818e-05    2.353e-15  direct
 Cholesky                -       -            -            -  A is not SPD: not applicable
-Jacobi             0.0002       8    1.415e+11    1.684e+10  diverged
-Gauss-Seidel       0.0004       8    1.415e+11    1.684e+10  diverged
-GMRES              0.0313      49    7.071e+02    1.272e-10  converged
-CG on A'A          0.0012      88    1.669e-01    1.770e-05  converged
+Jacobi             0.0043       8    1.415e+11    1.684e+10  diverged
+Gauss-Seidel       0.0065       8    1.415e+11    1.684e+10  diverged
+GMRES              0.0330      49    7.071e+02    1.272e-10  converged
+CG on A'A          0.0014      88    1.669e-01    1.770e-05  converged

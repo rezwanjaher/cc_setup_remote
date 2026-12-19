@@ -6,8 +6,8 @@ H~ = the (k+1) x k Hessenberg matrix, so A*V_k = V_{k+1}*H~ holds at every step.
 Breakdown test: h_{k+1,k} < 1e-08 * ||A||_1
 Residuals are relative: divided by ||A||_2 = 2.520e+07
 Method                    time (s)     k  break  ||AVk-VkHk||  ||AVk-V H~||   ||Vk'Vk-I||
-Householder                 0.0102   100      0     1.921e-15             -     4.115e-15
+Householder                 0.0118   100      0     1.921e-15             -     4.115e-15
                          H upper Hessenberg: max|H(i,j)|, i > j+1 = 0.0e+00
-Arnoldi                     0.0945   100      1     9.522e-17     9.522e-17     1.265e-15
-Lanczos                     0.0039   100      0     2.982e-03     8.705e-17     1.400e+01
-Lanczos (full reorth.)      0.0048   100      1     3.418e-16     3.418e-16     1.514e-15
+Arnoldi                     0.1028   100      1     9.522e-17     9.522e-17     1.265e-15
+Lanczos                     0.0055   100      0     2.982e-03     8.705e-17     1.400e+01
+Lanczos (full reorth.)      0.0061   100      1     3.418e-16     3.418e-16     1.514e-15
