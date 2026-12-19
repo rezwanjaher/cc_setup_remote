@@ -1,0 +1,28 @@
+
+==============================================================
+Problem 1 (iii): A = floor(10*rand(n)), n = 500   (500 x 500)
+cond_inf(A) = 5.7969e+04
+
+x_exact = floor(3*rand(n,1))
+Method           time (s)   iters   rel. error   rel. resid  status
+Gauss elim         0.2048       -    1.864e-13    1.083e-15  direct
+LU                 0.0302       -    1.941e-13    1.116e-15  direct
+QR                 0.1092       -    7.901e-13    1.879e-15  direct
+SVD                0.7077       -    1.582e-12    2.507e-15  direct
+Cholesky                -       -            -            -  A is not SPD: not applicable
+Jacobi             0.0003       0    1.000e+00    1.000e+00  zero on diagonal: not applicable
+Gauss-Seidel       0.0007       0    1.000e+00    1.000e+00  zero on diagonal: not applicable
+GMRES              3.3324     500    4.945e-13    1.632e-15  converged
+CG on A'A          0.0593     382    2.050e-02    5.058e-06  converged
+
+x_exact = ones(n,1)
+Method           time (s)   iters   rel. error   rel. resid  status
+Gauss elim         0.1817       -    1.578e-13    8.554e-16  direct
+LU                 0.0300       -    1.307e-13    7.637e-16  direct
+QR                 0.1053       -    7.737e-13    1.567e-15  direct
+SVD                0.6604       -    1.646e-12    2.839e-15  direct
+Cholesky                -       -            -            -  A is not SPD: not applicable
+Jacobi             0.0001       0    1.000e+00    1.000e+00  zero on diagonal: not applicable
+Gauss-Seidel       0.0005       0    1.000e+00    1.000e+00  zero on diagonal: not applicable
+GMRES              3.2380     500    7.177e-13    9.698e-16  converged
+CG on A'A          0.0128      83    3.447e-03    2.164e-06  converged

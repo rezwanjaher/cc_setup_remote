@@ -1,0 +1,28 @@
+
+==============================================================
+Problem 1 (ii): A = hilb(n), n = 10   (10 x 10)
+cond_inf(A) = 3.5350e+13
+
+x_exact = floor(3*rand(n,1))
+Method           time (s)   iters   rel. error   rel. resid  status
+Gauss elim         0.0007       -    2.394e-05    8.362e-17  direct
+LU                 0.0002       -    1.980e-05    1.095e-16  direct
+QR                 0.0002       -    1.548e-04    2.791e-16  direct
+SVD                0.0003       -    4.548e-05    1.071e-15  direct
+Cholesky           0.0023       -    3.961e-05    1.048e-16  direct
+Jacobi             0.0006      12    4.322e+10    4.871e+10  diverged
+Gauss-Seidel       0.1292   10000    4.805e-01    5.810e-07  max iterations reached
+GMRES              0.0015       7    2.083e-01    1.796e-10  converged
+CG on A'A          0.0002       5    5.423e-01    3.416e-05  converged
+
+x_exact = ones(n,1)
+Method           time (s)   iters   rel. error   rel. resid  status
+Gauss elim         0.0005       -    1.631e-04    2.068e-16  direct
+LU                 0.0001       -    1.658e-04    1.155e-16  direct
+QR                 0.0000       -    5.429e-04    2.461e-16  direct
+SVD                0.0001       -    5.416e-04    8.883e-16  direct
+Cholesky           0.0001       -    2.288e-04    8.820e-17  direct
+Jacobi             0.0002      12    6.089e+10    4.489e+10  diverged
+Gauss-Seidel       0.1228   10000    1.378e-02    6.376e-08  max iterations reached
+GMRES              0.0007       5    2.195e-03    6.866e-09  converged
+CG on A'A          0.0001       5    1.148e-02    9.729e-07  converged

@@ -1,0 +1,28 @@
+
+==============================================================
+Problem 1 (iv): A = tridiag(-1, 2, -1), n = 200   (200 x 200)
+cond_inf(A) = 2.0200e+04
+
+x_exact = floor(3*rand(n,1))
+Method           time (s)   iters   rel. error   rel. resid  status
+Gauss elim         0.0154       -    1.550e-14    1.088e-16  direct
+LU                 0.0020       -    1.550e-14    1.088e-16  direct
+QR                 0.0050       -    1.101e-13    2.251e-16  direct
+SVD                0.0292       -    9.650e-13    3.509e-15  direct
+Cholesky           0.0040       -    6.277e-14    1.602e-16  direct
+Jacobi             0.2971   10000    2.159e-01    2.384e-02  max iterations reached
+Gauss-Seidel       0.1891   10000    6.354e-02    1.078e-05  max iterations reached
+GMRES              0.5043     200    6.653e-14    1.733e-15  converged
+CG on A'A          0.0203    1141    3.376e-06    6.276e-08  converged
+
+x_exact = ones(n,1)
+Method           time (s)   iters   rel. error   rel. resid  status
+Gauss elim         0.0154       -    9.148e-15    1.256e-15  direct
+LU                 0.0017       -    9.148e-15    1.256e-15  direct
+QR                 0.0047       -    5.487e-13    3.146e-15  direct
+SVD                0.0283       -    1.021e-12    3.054e-14  direct
+Cholesky           0.0014       -    1.095e-14    1.858e-15  direct
+Jacobi             0.1853   10000    2.661e-01    6.508e-04  max iterations reached
+Gauss-Seidel       0.2036   10000    7.844e-02    1.917e-04  max iterations reached
+GMRES              0.1273     100    5.575e-13    2.878e-15  converged
+CG on A'A          0.0096     579    2.508e-07    1.448e-07  converged
